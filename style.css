@@ -2439,3 +2439,37 @@ footer a:hover {
     }
 
 }
+
+
+/* ==========================================
+   COMMUNITY PROMOTIONAL BANNER
+========================================== */
+
+.community-banner-section {
+    width: 100%;
+    padding: 35px 7%;
+    background: #faf7f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.community-banner-image {
+    display: block;
+    width: 100%;
+    max-width: 1250px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(70, 45, 35, 0.10);
+}
+
+@media (max-width: 600px) {
+    .community-banner-section {
+        padding: 20px 5%;
+    }
+
+    .community-banner-image {
+        border-radius: 12px;
+    }
+}
