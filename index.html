@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,10 +16,8 @@
     <title>LocalBiz Connect | Discover Local Businesses</title>
     <link rel="icon" href="data:,">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -30,46 +29,33 @@
 
 <body>
 
-    <!-- =====================================
-         1. NAVIGATION
-    ====================================== -->
+    <!-- 1. NAVIGATION -->
 
-    <header class="navbar">
+    <header class="navbar" id="home">
 
         <a href="#home" class="logo" aria-label="LocalBiz Connect homepage">
-
             <span class="logo-icon">L</span>
-
-            <span>
-                LocalBiz<span class="logo-highlight"> Connect</span>
-            </span>
-
+            <span>LocalBiz<span class="logo-highlight"> Connect</span></span>
         </a>
 
         <nav aria-label="Main navigation">
-
             <a href="#home">Home</a>
-
             <a href="#businesses">Discover Businesses</a>
-
             <a href="#about">About Us</a>
-
         </nav>
 
         <a href="#businesses" class="nav-button">
-            Explore Now
+            Explore Now →
         </a>
 
     </header>
 
 
-    <!-- =====================================
-         2. HERO SECTION
-    ====================================== -->
-
     <main>
 
-        <section class="hero" id="home">
+        <!-- 2. HERO SECTION -->
+
+        <section class="hero hero-showcase">
 
             <div class="hero-content">
 
@@ -83,22 +69,74 @@
                 </h1>
 
                 <p>
-                    Find neighborhood stores, explore products, and connect
-                    with local business owners in one convenient place.
+                    Find trusted neighborhood stores, explore affordable
+                    products, and connect with local business owners
+                    all in one convenient place.
                 </p>
 
-                <a href="#businesses" class="primary-button">
-                    Discover Businesses →
-                </a>
+                <div class="hero-actions">
+
+                    <a href="#businesses" class="primary-button">
+                        Discover Businesses →
+                    </a>
+
+                    <a href="#community-banner" class="secondary-button">
+                        Explore Products
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Boutique and sari-sari store photo collage -->
+
+            <div class="hero-visual">
+
+                <div class="hero-image boutique-image">
+                    <img
+                        src="assets/products/Burgundy and Cream Boutique Display.png"
+                        alt="Burgundy and cream boutique clothing display"
+                    >
+                    <span class="hero-image-label">
+                        Boutique Finds
+                    </span>
+                </div>
+
+                <div class="hero-image sari-image">
+                    <img
+                        src="assets/products/Warmly Lit Sari-Sari Storefront.png"
+                        alt="Warmly lit neighborhood sari-sari store"
+                    >
+                    <span class="hero-image-label">
+                        Neighborhood Essentials
+                    </span>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- =====================================
-             3. SEARCH SECTION
-        ====================================== -->
+        <!-- 3. COMMUNITY BANNER -->
+
+        <section
+            class="community-banner-section"
+            id="community-banner"
+            aria-label="Discover local businesses and support local dreams"
+        >
+
+            <img
+                class="community-banner-image"
+                src="assets/products/Discover Local Businesses, Support Local Dreams.png"
+                alt="Discover local businesses and support local dreams promotional banner"
+                loading="lazy"
+            >
+
+        </section>
+
+
+        <!-- 4. SEARCH SECTION -->
 
         <section class="search-section" aria-labelledby="searchHeading">
 
@@ -125,10 +163,7 @@
                     aria-label="Search businesses or products"
                 >
 
-                <button
-                    type="button"
-                    id="searchButton"
-                >
+                <button type="button" id="searchButton">
                     Search
                 </button>
 
@@ -137,9 +172,7 @@
         </section>
 
 
-        <!-- =====================================
-             4. BUSINESS CATEGORIES
-        ====================================== -->
+        <!-- 5. BUSINESS CATEGORIES -->
 
         <section class="categories" aria-labelledby="categoryHeading">
 
@@ -190,9 +223,7 @@
         </section>
 
 
-        <!-- =====================================
-             5. BUSINESS LISTINGS
-        ====================================== -->
+        <!-- 6. BUSINESS LISTINGS -->
 
         <section
             class="business-section"
@@ -220,19 +251,13 @@
 
             </div>
 
-
             <!-- JavaScript generates business cards here -->
 
             <div
                 class="business-grid"
                 id="businessGrid"
                 aria-live="polite"
-            >
-
-            </div>
-
-
-            <!-- Empty Search Message -->
+            ></div>
 
             <p
                 id="emptyMessage"
@@ -246,9 +271,7 @@
         </section>
 
 
-        <!-- =====================================
-             6. ABOUT LOCALBIZ CONNECT
-        ====================================== -->
+        <!-- 7. ABOUT SECTION -->
 
         <section
             class="about-section"
@@ -267,8 +290,8 @@
             <p>
                 LocalBiz Connect is a proposed mobile-friendly platform
                 designed to help small local businesses showcase their
-                products and business information, allowing nearby
-                customers to discover and contact them.
+                products and business information, allowing customers
+                to discover and connect with them.
             </p>
 
         </section>
@@ -276,9 +299,7 @@
     </main>
 
 
-    <!-- =====================================
-         7. BUSINESS PROFILE MODAL
-    ====================================== -->
+    <!-- 8. BUSINESS PROFILE MODAL -->
 
     <div
         class="profile-overlay"
@@ -291,8 +312,6 @@
 
         <div class="profile-modal">
 
-            <!-- Close Button -->
-
             <button
                 type="button"
                 class="close-profile"
@@ -302,8 +321,6 @@
                 &times;
             </button>
 
-
-            <!-- Business Header -->
 
             <div class="profile-header">
 
@@ -325,65 +342,40 @@
             </div>
 
 
-            <!-- Business Information and Products -->
-
             <div class="profile-content">
-
-
-                <!-- Business Details -->
 
                 <div class="profile-about">
 
-                    <h3>
-                        About This Business
-                    </h3>
+                    <h3>About This Business</h3>
 
                     <p id="profileDescription"></p>
 
-
                     <div class="profile-location">
-
                         <strong>Location:</strong>
-
                         <span id="profileLocation"></span>
-
                     </div>
 
-
                     <div class="profile-contact">
-
                         <strong>Contact Information:</strong>
-
                         <span id="profileContact"></span>
-
                     </div>
 
                 </div>
 
 
-                <!-- Product Showcase -->
-
                 <div class="profile-products">
 
-                    <h3>
-                        Products Offered
-                    </h3>
-
-                    <!-- JavaScript generates product cards here -->
+                    <h3>Products Offered</h3>
 
                     <div
                         id="profileProductList"
                         class="profile-product-list"
-                    >
-
-                    </div>
+                    ></div>
 
                 </div>
 
             </div>
 
-
-            <!-- Profile Actions -->
 
             <div class="profile-footer">
 
@@ -410,19 +402,13 @@
     </div>
 
 
-    <!-- =====================================
-         8. FOOTER
-    ====================================== -->
+    <!-- 9. FOOTER -->
 
     <footer>
 
-        <h3>
-            LocalBiz Connect
-        </h3>
+        <h3>LocalBiz Connect</h3>
 
-        <p>
-            Discover Local. Support Local.
-        </p>
+        <p>Discover Local. Support Local.</p>
 
         <p class="copyright">
             © 2026 LocalBiz Connect. Student Venture Prototype.
@@ -431,9 +417,7 @@
     </footer>
 
 
-    <!-- =====================================
-         9. JAVASCRIPT
-    ====================================== -->
+    <!-- 10. JAVASCRIPT -->
 
     <script src="script.js"></script>
 
