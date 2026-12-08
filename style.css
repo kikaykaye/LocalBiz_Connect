@@ -1,0 +1,2120 @@
+
+        /* =========================================================
+        LOCALBIZ CONNECT
+        COMPLETE PREMIUM WEBSITE STYLESHEET
+        Theme: Cream, Burgundy, Warm Neutrals, Glassmorphism
+        ========================================================= */
+
+
+        /* =========================================================
+        1. GLOBAL STYLES AND RESET
+        ========================================================= */
+
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+        :root {
+            --cream: #faf7f1;
+            --cream-dark: #f1e9df;
+            --white: #fffdf9;
+
+            --burgundy: #9d2d37;
+            --burgundy-dark: #79202b;
+            --burgundy-light: #bd5961;
+
+            --text-dark: #302c29;
+            --text-medium: #786e66;
+            --text-light: #a3988e;
+
+            --border: rgba(157, 45, 55, 0.12);
+
+            --shadow-soft: 0 8px 25px rgba(70, 45, 35, 0.07);
+            --shadow-card: 0 15px 35px rgba(70, 45, 35, 0.10);
+
+            --radius-small: 12px;
+            --radius-medium: 18px;
+            --radius-large: 25px;
+
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--text-dark);
+
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        section {
+            position: relative;
+            padding: 85px 7%;
+        }
+
+        ::selection {
+            background: var(--burgundy);
+            color: white;
+        }
+
+
+        /* =========================================================
+        2. NAVIGATION BAR
+        ========================================================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            width: 100%;
+            min-height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 14px 7%;
+
+            background: rgba(255, 253, 249, 0.82);
+
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+            border-bottom: 1px solid rgba(157, 45, 55, 0.08);
+
+            box-shadow: 0 4px 20px rgba(70, 45, 35, 0.04);
+        }
+
+        .logo,
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 800;
+
+            color: var(--burgundy);
+
+            letter-spacing: -0.7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            position: relative;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            color: var(--text-dark);
+
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--burgundy);
+            border-radius: 10px;
+
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--burgundy);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+
+        /* =========================================================
+        3. HERO SECTION
+        ========================================================= */
+
+        .hero {
+            position: relative;
+
+            min-height: 570px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+
+            padding: 100px 9%;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(189, 89, 97, 0.17),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(243, 232, 221, 0.9),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fffdf9,
+                    #f7eee6 55%,
+                    #f1e4dc
+                );
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            right: -100px;
+            top: -130px;
+
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+
+            background: rgba(157, 45, 55, 0.06);
+            border: 1px solid rgba(157, 45, 55, 0.08);
+
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+            right: 12%;
+            bottom: -160px;
+
+            width: 340px;
+            height: 340px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+
+            pointer-events: none;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 65px);
+
+            font-weight: 800;
+            line-height: 1.15;
+
+            letter-spacing: -1.5px;
+
+            color: var(--text-dark);
+
+            margin: 18px 0;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            color: var(--text-medium);
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 28px;
+        }
+
+        .hero .eyebrow,
+        .hero-label {
+            color: var(--burgundy);
+
+            font-size: 12px;
+            font-weight: 800;
+
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 14px 25px;
+
+            background: var(--burgundy);
+            color: white;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            box-shadow: 0 9px 22px rgba(157, 45, 55, 0.2);
+
+            transition: var(--transition);
+        }
+
+        .hero a:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-3px);
+
+            box-shadow: 0 14px 28px rgba(157, 45, 55, 0.25);
+        }
+
+
+        /* =========================================================
+        4. SEARCH SECTION
+        ========================================================= */
+
+        .search-section {
+            background: var(--cream);
+            text-align: center;
+
+            padding-top: 75px;
+            padding-bottom: 45px;
+        }
+
+        .search-section h2,
+        .search-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px, 3vw, 38px);
+
+            color: var(--text-dark);
+
+            margin-bottom: 12px;
+        }
+
+        .search-section p {
+            color: var(--text-medium);
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .search-container {
+            width: min(100%, 700px);
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin: 0 auto;
+
+            padding: 9px;
+
+            background: rgba(255, 255, 255, 0.76);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 50px;
+
+            box-shadow: var(--shadow-soft);
+        }
+
+        .search-container input,
+        #searchInput {
+            flex: 1;
+            min-width: 0;
+
+            padding: 13px 18px;
+
+            background: transparent;
+            border: none;
+            outline: none;
+
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .search-container input::placeholder,
+        #searchInput::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-container button,
+        #searchButton {
+            padding: 13px 25px;
+
+            background: var(--burgundy);
+            color: white;
+
+            border: none;
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: var(--transition);
+        }
+
+        .search-container button:hover,
+        #searchButton:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================================
+        5. CATEGORY FILTER BUTTONS
+        ========================================================= */
+
+        .category-section {
+            background: var(--cream);
+            text-align: center;
+
+            padding: 35px 7% 65px;
+        }
+
+        .category-section h2,
+        .category-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .category-list,
+        .categories {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .category-button {
+            padding: 11px 22px;
+
+            background: rgba(255, 255, 255, 0.68);
+
+            border: 1px solid rgba(157, 45, 55, 0.12);
+            border-radius: 50px;
+
+            color: var(--text-medium);
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: var(--transition);
+        }
+
+        .category-button:hover {
+            color: var(--burgundy);
+            background: white;
+
+            border-color: rgba(157, 45, 55, 0.35);
+
+            transform: translateY(-2px);
+        }
+
+        .category-button.active {
+            color: white;
+            background: var(--burgundy);
+
+            border-color: var(--burgundy);
+
+            box-shadow: 0 7px 18px rgba(157, 45, 55, 0.18);
+        }
+
+
+        /* =========================================================
+        6. BUSINESS LISTINGS SECTION
+        ========================================================= */
+
+        .businesses-section {
+            background:
+                linear-gradient(
+                    180deg,
+                    #faf7f1,
+                    #f5eee7
+                );
+
+            padding-top: 70px;
+            padding-bottom: 90px;
+        }
+
+        .businesses-section > h2,
+        .businesses-section > h3 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: clamp(28px, 3vw, 38px);
+
+            color: var(--text-dark);
+
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .business-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 25px;
+
+            width: 100%;
+        }
+
+
+        /* BUSINESS CARD */
+
+        .business-card {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+
+            background: rgba(255, 255, 255, 0.68);
+
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow: var(--shadow-soft);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+        .business-card:hover {
+            transform: translateY(-7px);
+
+            border-color: rgba(157, 45, 55, 0.18);
+
+            box-shadow:
+                0 20px 45px rgba(70, 45, 35, 0.12);
+        }
+
+
+        /* BUSINESS IMAGE / ICON */
+
+        .business-image {
+            width: 100%;
+            min-height: 165px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f2e5db,
+                    #fffdf9
+                );
+
+            font-size: 65px;
+
+            border-bottom: 1px solid rgba(157, 45, 55, 0.06);
+        }
+
+
+        /* BUSINESS INFORMATION */
+
+        .business-info {
+            display: flex;
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            padding: 24px;
+
+            flex: 1;
+        }
+
+        .business-category {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 6px 13px;
+
+            background: rgba(157, 45, 55, 0.08);
+
+            color: var(--burgundy);
+
+            border-radius: 30px;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+        .business-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+
+            color: var(--text-dark);
+
+            margin-bottom: 10px;
+        }
+
+        .business-info p {
+            color: var(--text-medium);
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            margin-bottom: 12px;
+        }
+
+        .business-info p:nth-of-type(2) {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+
+        /* BUSINESS ACTIONS */
+
+        .business-actions {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            width: 100%;
+
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .business-actions button {
+            flex: 1;
+
+            min-width: 120px;
+
+            padding: 12px 15px;
+
+            border-radius: 50px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: var(--transition);
+        }
+
+
+        /* VIEW DETAILS BUTTON */
+
+        .view-button {
+            background: var(--burgundy);
+            color: white;
+
+            border: 1px solid var(--burgundy);
+        }
+
+        .view-button:hover {
+            background: var(--burgundy-dark);
+            border-color: var(--burgundy-dark);
+        }
+
+
+        /* CONTACT SELLER BUTTON */
+
+        .contact-button {
+            background: transparent;
+
+            color: var(--burgundy);
+
+            border: 1px solid rgba(157, 45, 55, 0.35);
+        }
+
+        .contact-button:hover {
+            background: rgba(157, 45, 55, 0.08);
+        }
+
+
+        /* EMPTY SEARCH MESSAGE */
+
+        .empty-message {
+            width: 100%;
+
+            padding: 30px 20px;
+            margin-top: 25px;
+
+            background: rgba(255, 255, 255, 0.6);
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+
+            color: var(--text-medium);
+
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .empty-message[hidden] {
+            display: none !important;
+        }
+
+
+        /* =========================================================
+        7. ABOUT SECTION
+        ========================================================= */
+
+        .about-section {
+            background: var(--white);
+
+            text-align: center;
+
+            padding-top: 90px;
+            padding-bottom: 90px;
+        }
+
+        .about-section .section-label {
+            color: var(--burgundy);
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+        }
+
+        .about-section h2 {
+            max-width: 750px;
+
+            margin: 0 auto 20px;
+
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 45px);
+
+            line-height: 1.3;
+
+            color: var(--text-dark);
+        }
+
+        .about-section p {
+            max-width: 780px;
+
+            margin: 0 auto;
+
+            color: var(--text-medium);
+
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+
+        /* =========================================================
+        8. FOOTER
+        ========================================================= */
+
+        footer {
+            position: relative;
+
+            padding: 55px 7% 25px;
+
+            background: #302c29;
+
+            color: rgba(255, 255, 255, 0.75);
+
+            text-align: center;
+        }
+
+        footer h2,
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            font-size: 12px;
+            line-height: 1.8;
+
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #f2c7c5;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+            margin-top: 30px;
+            padding-top: 20px;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================================
+        9. BUSINESS PROFILE MODAL BASE
+        ========================================================= */
+
+        .profile-overlay {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            z-index: 9999;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(35, 29, 27, 0.55);
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .profile-overlay.show {
+            display: flex;
+        }
+
+        .profile-modal {
+            position: relative;
+
+            width: min(100%, 900px);
+            max-height: 88vh;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            padding: 32px;
+
+            background: rgba(255, 253, 249, 0.96);
+
+            backdrop-filter: blur(30px) saturate(160%);
+            -webkit-backdrop-filter: blur(30px) saturate(160%);
+
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+
+            box-shadow:
+                0 30px 90px rgba(48, 44, 41, 0.25),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+
+            animation: profileAppear 0.3s ease;
+        }
+
+
+        /* MODAL ANIMATION */
+
+        @keyframes profileAppear {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* PROFILE HEADER */
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-header h2 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 28px;
+            color: var(--text-dark);
+        }
+
+
+        /* CLOSE BUTTON */
+
+        .close-profile {
+            flex-shrink: 0;
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(157, 45, 55, 0.08);
+
+            border: none;
+            border-radius: 50%;
+
+            color: var(--burgundy);
+
+            font-size: 20px;
+
+            transition: var(--transition);
+        }
+
+        .close-profile:hover {
+            background: var(--burgundy);
+            color: white;
+
+            transform: rotate(90deg);
+        }
+
+
+        /* PROFILE CONTENT */
+
+        .profile-content {
+            display: grid;
+
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+            align-items: start;
+
+            gap: 28px;
+        }
+
+        .profile-content h3 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 20px;
+            color: var(--text-dark);
+
+            margin-bottom: 14px;
+        }
+
+
+        /* PROFILE ABOUT */
+
+        .profile-about p {
+            color: var(--text-medium);
+
+            font-size: 14px;
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* PROFILE DETAILS */
+
+        #profileLocation,
+        #profileContact {
+            color: var(--text-medium);
+            overflow-wrap: anywhere;
+        }
+
+
+        /* PROFILE CATEGORY */
+
+        #profileCategory {
+            display: inline-flex;
+
+            padding: 7px 14px;
+
+            background: rgba(157, 45, 55, 0.08);
+
+            color: var(--burgundy);
+
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+
+        /* PROFILE FOOTER */
+
+        .profile-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            flex-wrap: wrap;
+            gap: 12px;
+
+            border-top: 1px solid var(--border);
+
+            padding-top: 22px;
+            margin-top: 28px;
+        }
+
+        .profile-footer button {
+            padding: 12px 22px;
+
+            border-radius: 50px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: var(--transition);
+        }
+
+
+        /* =========================================================
+        10. GENERAL RESPONSIVE WEBSITE LAYOUT
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .business-grid {
+                gap: 18px;
+            }
+
+            .business-info {
+                padding: 20px;
+            }
+
+        }
+
+
+        /* =========================================================
+        11. PREMIUM PRODUCT SHOWCASE
+        ========================================================= */
+
+        .profile-product-list {
+            display: grid;
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 16px;
+
+            width: 100%;
+        }
+
+
+        /* PRODUCT CARD */
+
+        .product-showcase-card {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+
+            padding: 15px;
+
+            background: rgba(255, 255, 255, 0.62);
+
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 17px;
+
+            box-shadow:
+                0 8px 25px rgba(70, 45, 35, 0.07),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+            overflow: hidden;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
+
+
+        /* PRODUCT HOVER */
+
+        .product-showcase-card:hover {
+            transform: translateY(-5px);
+
+            background: rgba(255, 255, 255, 0.9);
+
+            box-shadow:
+                0 16px 35px rgba(157, 45, 55, 0.12),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+
+
+        /* PRODUCT ICON */
+
+        .product-showcase-icon {
+            width: 100%;
+            min-height: 110px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #f3e8dd,
+                #fffdf9
+            );
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 13px;
+
+            font-size: 43px;
+
+            margin-bottom: 13px;
+
+            transition: transform 0.3s ease;
+        }
+
+        .product-showcase-card:hover .product-showcase-icon {
+            transform: scale(1.04);
+        }
+
+
+        /* PRODUCT NAME */
+
+        .product-showcase-card h4 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            color: var(--text-dark);
+
+            line-height: 1.45;
+
+            margin: 0 0 7px;
+        }
+
+
+        /* PRODUCT DESCRIPTION */
+
+        .product-showcase-card p {
+            color: var(--text-medium);
+
+            font-family: 'DM Sans', sans-serif;
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            margin: 0;
+        }
+
+
+        /* =========================================================
+        12. IMPROVED PROFILE MODAL DETAILS
+        ========================================================= */
+
+        .profile-modal::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .profile-modal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .profile-modal::-webkit-scrollbar-thumb {
+            background: rgba(157, 45, 55, 0.25);
+            border-radius: 20px;
+        }
+
+        .profile-modal::-webkit-scrollbar-thumb:hover {
+            background: rgba(157, 45, 55, 0.5);
+        }
+
+
+        /* =========================================================
+        13. BUTTON INTERACTIONS
+        ========================================================= */
+
+        .business-actions button,
+        .profile-footer button {
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .business-actions button:hover,
+        .profile-footer button:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 18px rgba(70, 45, 35, 0.12);
+        }
+
+        .business-actions button:active,
+        .profile-footer button:active {
+            transform: scale(0.97);
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(157, 45, 55, 0.45);
+            outline-offset: 4px;
+        }
+
+
+        /* =========================================================
+        14. EMPTY SEARCH MESSAGE
+        ========================================================= */
+
+        .empty-message {
+            width: 100%;
+
+            padding: 30px 20px;
+            margin-top: 24px;
+
+            background: rgba(255, 255, 255, 0.6);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+
+            color: var(--text-medium);
+
+            font-size: 14px;
+            line-height: 1.7;
+
+            text-align: center;
+        }
+
+        .empty-message[hidden] {
+            display: none !important;
+        }
+
+
+        /* =========================================================
+        15. TABLET RESPONSIVE DESIGN
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 85px 7%;
+            }
+
+            .business-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .profile-modal {
+                width: min(100%, 720px);
+                padding: 27px;
+            }
+
+            .profile-content {
+                gap: 22px;
+            }
+
+            .profile-product-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+        }
+
+
+        /* =========================================================
+        16. MOBILE RESPONSIVE DESIGN
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 60px 6%;
+            }
+
+
+            /* NAVIGATION */
+
+            .navbar {
+                min-height: 65px;
+
+                padding: 12px 5%;
+
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .logo,
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+
+                justify-content: center;
+                flex-wrap: wrap;
+
+                gap: 17px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+
+            /* HERO */
+
+            .hero {
+                min-height: 480px;
+                padding: 75px 7%;
+            }
+
+            .hero h1 {
+                font-size: clamp(34px, 9vw, 45px);
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+
+            /* SEARCH */
+
+            .search-section {
+                padding-top: 55px;
+                padding-bottom: 35px;
+            }
+
+            .search-container {
+                border-radius: 18px;
+            }
+
+            .search-container input,
+            #searchInput {
+                font-size: 12px;
+                padding: 11px;
+            }
+
+            .search-container button,
+            #searchButton {
+                padding: 11px 16px;
+                font-size: 11px;
+            }
+
+
+            /* CATEGORIES */
+
+            .category-list,
+            .categories {
+                gap: 9px;
+            }
+
+            .category-button {
+                padding: 10px 15px;
+                font-size: 11px;
+            }
+
+
+            /* BUSINESS GRID */
+
+            .business-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .business-image {
+                min-height: 145px;
+                font-size: 55px;
+            }
+
+            .business-info {
+                padding: 20px;
+            }
+
+            .business-info h3 {
+                font-size: 20px;
+            }
+
+            .business-actions button {
+                min-width: 0;
+                padding: 11px 10px;
+                font-size: 11px;
+            }
+
+
+            /* ABOUT */
+
+            .about-section {
+                padding: 65px 7%;
+            }
+
+            .about-section p {
+                font-size: 13px;
+            }
+
+
+            /* PROFILE MODAL */
+
+            .profile-overlay {
+                padding: 10px;
+                align-items: center;
+            }
+
+            .profile-modal {
+                width: 100%;
+                max-height: 92vh;
+
+                padding: 22px 17px;
+
+                border-radius: 19px;
+            }
+
+            .profile-header {
+                padding-bottom: 15px;
+                margin-bottom: 20px;
+            }
+
+            .profile-header h2 {
+                font-size: 23px;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+
+            /* PRODUCT GRID */
+
+            .profile-product-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .product-showcase-card {
+                padding: 11px;
+                border-radius: 13px;
+            }
+
+            .product-showcase-icon {
+                min-height: 82px;
+                font-size: 34px;
+                margin-bottom: 10px;
+            }
+
+            .product-showcase-card h4 {
+                font-size: 13px;
+            }
+
+            .product-showcase-card p {
+                font-size: 11px;
+            }
+
+
+            /* PROFILE FOOTER */
+
+            .profile-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .profile-footer button {
+                width: 100%;
+            }
+
+        }
+
+
+        /* =========================================================
+        17. VERY SMALL MOBILE SCREENS
+        ========================================================= */
+
+        @media (max-width: 360px) {
+
+            .navbar {
+                padding: 10px 4%;
+            }
+
+            .nav-links {
+                gap: 11px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .business-info {
+                padding: 16px;
+            }
+
+            .business-actions {
+                flex-direction: column;
+            }
+
+            .business-actions button {
+                width: 100%;
+            }
+
+            .profile-modal {
+                padding: 19px 13px;
+            }
+
+            .profile-product-list {
+                grid-template-columns: 1fr;
+            }
+
+            .product-showcase-icon {
+                min-height: 95px;
+            }
+
+        }
+
+
+        /* =========================================================
+        18. ACCESSIBILITY AND REDUCED MOTION
+        ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+
+        /* =========================================================
+        19. FINAL LAYOUT SAFETY
+        ========================================================= */
+
+        .profile-product-list > *,
+        .business-grid > * {
+            min-width: 0;
+        }
+
+        .profile-modal,
+        .product-showcase-card {
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* ==================================================
+        LOCALBIZ CONNECT
+        HTML COMPATIBILITY AND MOBILE FIXES
+        ================================================== */
+
+        /* NAVIGATION */
+
+        .navbar nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .navbar nav a {
+            position: relative;
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .navbar nav a:hover {
+            color: var(--burgundy);
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 22px;
+            background: var(--burgundy);
+            color: white;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .nav-button:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-2px);
+        }
+
+
+        /* SEARCH SECTION */
+
+        .search-section {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 65px 7% 45px;
+        }
+
+        .search-heading {
+            width: 100%;
+            margin: 0 auto 25px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            width: min(100%, 700px);
+            min-height: 64px;
+            margin: 25px auto 0;
+            padding: 8px 10px;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 50px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .search-container input,
+        .search-container #searchInput {
+            display: block;
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .search-container button {
+            display: inline-flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* CATEGORY SECTION */
+
+        section.categories {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 35px 7% 65px;
+            background: var(--cream);
+        }
+
+        .categories h2 {
+            margin-bottom: 25px;
+        }
+
+        .category-list {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+
+        /* BUSINESS SECTION - MATCH HTML CLASS */
+
+        .business-section {
+            display: block;
+            width: 100%;
+            padding: 70px 7% 90px;
+            background: linear-gradient(
+                180deg,
+                #faf7f1,
+                #f5eee7
+            );
+        }
+
+        .business-section .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .business-section .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3vw, 38px);
+            color: var(--text-dark);
+            margin: 10px 0;
+        }
+
+        .business-section .section-heading p {
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+
+
+        /* PROFILE CATEGORY - MATCH HTML CLASS */
+
+        .profile-category {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            background: rgba(157, 45, 55, 0.08);
+            color: var(--burgundy);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+
+        /* PRODUCT SECTION */
+
+        .profile-products {
+            min-width: 0;
+        }
+
+        .profile-products h3 {
+            margin-bottom: 15px;
+        }
+
+
+        /* MOBILE NAVIGATION AND SEARCH */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                justify-content: center;
+                gap: 12px;
+                padding: 13px 5%;
+            }
+
+            .navbar .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            .navbar nav {
+                width: 100%;
+                justify-content: center;
+                gap: 10px 16px;
+            }
+
+            .navbar nav a {
+                font-size: 11px;
+            }
+
+            .nav-button {
+                margin: 2px auto 0;
+                padding: 9px 17px;
+                font-size: 11px;
+            }
+
+            .search-section {
+                padding: 48px 6% 35px;
+            }
+
+            .search-heading {
+                margin-bottom: 20px;
+            }
+
+            .search-heading h2 {
+                font-size: 27px;
+            }
+
+            .search-container {
+                width: 100%;
+                min-height: 56px;
+                margin-top: 20px;
+                padding: 6px;
+                gap: 5px;
+            }
+
+            .search-container input {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .search-container button {
+                padding: 11px 15px;
+                font-size: 11px;
+            }
+
+            section.categories {
+                padding: 30px 5% 50px;
+            }
+
+            .category-list {
+                gap: 9px;
+            }
+
+            .business-section {
+                padding: 55px 6% 65px;
+            }
+
+            .business-section .section-heading {
+                margin-bottom: 25px;
+            }
+        }
+
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .navbar nav {
+                gap: 9px 12px;
+            }
+
+            .navbar nav a {
+                font-size: 10px;
+            }
+
+            .search-container input {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .search-container button {
+                padding: 10px 12px;
+            }
+        }
+
+
+        /* MOBILE SPACING IMPROVEMENTS */
+
+        @media (max-width: 600px) {
+
+            .search-section {
+                padding-top: 35px;
+                padding-bottom: 20px;
+            }
+
+            .search-heading {
+                margin-bottom: 15px;
+            }
+
+            .search-container {
+                margin-top: 15px;
+            }
+
+            section.categories {
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+
+            .categories h2 {
+                margin-bottom: 18px;
+            }
+
+            .business-section {
+                padding-top: 30px;
+            }
+
+            .business-section .section-heading {
+                margin-bottom: 20px;
+            }
+        }
+
+
+        /* ==========================================
+        20. CUSTOM CONTACT NOTIFICATION
+        LOCALBIZ CONNECT
+        ========================================== */
+
+        .contact-notification-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10001;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(35, 29, 27, 0.55);
+
+            backdrop-filter: blur(9px);
+            -webkit-backdrop-filter: blur(9px);
+
+            animation: notificationFade 0.25s ease;
+        }
+
+        .contact-notification-modal {
+            position: relative;
+
+            width: min(100%, 430px);
+
+            padding: 38px 30px;
+
+            text-align: center;
+
+            background: rgba(255, 253, 249, 0.97);
+
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+
+            box-shadow: 0 25px 75px rgba(48, 44, 41, 0.22);
+
+            animation: notificationAppear 0.3s ease;
+        }
+
+        .notification-close {
+            position: absolute;
+            top: 15px;
+            right: 17px;
+
+            width: 35px;
+            height: 35px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(157, 45, 55, 0.08);
+
+            color: var(--burgundy);
+            font-size: 23px;
+
+            transition: var(--transition);
+        }
+
+        .notification-close:hover {
+            background: var(--burgundy);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .notification-icon {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 20px;
+
+            background: rgba(157, 45, 55, 0.09);
+
+            border: 1px solid rgba(157, 45, 55, 0.13);
+            border-radius: 50%;
+
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            font-weight: 700;
+        }
+
+        .notification-label {
+            color: var(--burgundy);
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2.5px;
+
+            margin-bottom: 10px;
+        }
+
+        .contact-notification-modal h2 {
+            color: var(--text-dark);
+
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+
+            line-height: 1.3;
+
+            margin-bottom: 13px;
+        }
+
+        .contact-notification-modal > p:not(.notification-label) {
+            color: var(--text-medium);
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            margin-bottom: 25px;
+        }
+
+        .notification-confirm {
+            width: 100%;
+
+            padding: 13px 20px;
+
+            background: var(--burgundy);
+            color: white;
+
+            border: none;
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: var(--transition);
+        }
+
+        .notification-confirm:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 20px rgba(157, 45, 55, 0.2);
+        }
+
+        @keyframes notificationFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes notificationAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-notification-modal {
+                padding: 34px 22px;
+                border-radius: 20px;
+            }
+
+            .contact-notification-modal h2 {
+                font-size: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-notification-overlay,
+            .contact-notification-modal {
+                animation: none;
+            }
+        }
+
+        /* =========================================================
+        END OF LOCALBIZ CONNECT COMPLETE CSS
+        ========================================================= */
+
+
+/* ==========================================
+   18. MOBILE BUSINESS PROFILE HEADER
+   LOCALBIZ CONNECT
+========================================== */
+
+@media (max-width: 600px) {
+
+    .profile-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 15px;
+    }
+
+    .profile-header h2 {
+        flex: 1 1 100%;
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-header p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+}
+
+/* ==========================================
+   END MOBILE PROFILE HEADER
+========================================== */

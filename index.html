@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="LocalBiz Connect helps customers discover local businesses, explore products, and connect with small business owners."
+    >
+
+    <meta name="theme-color" content="#faf7f1">
+
+    <title>LocalBiz Connect | Discover Local Businesses</title>
+    <link rel="icon" href="data:,">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo" aria-label="LocalBiz Connect homepage">
+
+            <span class="logo-icon">L</span>
+
+            <span>
+                LocalBiz<span class="logo-highlight"> Connect</span>
+            </span>
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="#home">Home</a>
+
+            <a href="#businesses">Discover Businesses</a>
+
+            <a href="#about">About Us</a>
+
+        </nav>
+
+        <a href="#businesses" class="nav-button">
+            Explore Now
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         2. HERO SECTION
+    ====================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    SUPPORT YOUR LOCAL COMMUNITY
+                </span>
+
+                <h1>
+                    Discover Local Businesses,
+                    <span>Support Local Dreams.</span>
+                </h1>
+
+                <p>
+                    Find neighborhood stores, explore products, and connect
+                    with local business owners in one convenient place.
+                </p>
+
+                <a href="#businesses" class="primary-button">
+                    Discover Businesses →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             3. SEARCH SECTION
+        ====================================== -->
+
+        <section class="search-section" aria-labelledby="searchHeading">
+
+            <div class="search-heading">
+
+                <h2 id="searchHeading">
+                    Find What You're Looking For
+                </h2>
+
+                <p>
+                    Search for local businesses and the products they offer.
+                </p>
+
+            </div>
+
+            <div class="search-container">
+
+                <span aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search businesses or products..."
+                    aria-label="Search businesses or products"
+                >
+
+                <button
+                    type="button"
+                    id="searchButton"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             4. BUSINESS CATEGORIES
+        ====================================== -->
+
+        <section class="categories" aria-labelledby="categoryHeading">
+
+            <h2 id="categoryHeading">
+                Explore Categories
+            </h2>
+
+            <div class="category-list">
+
+                <button
+                    type="button"
+                    class="category-button active"
+                    data-category="All"
+                    aria-pressed="true"
+                >
+                    All Businesses
+                </button>
+
+                <button
+                    type="button"
+                    class="category-button"
+                    data-category="Food & Snacks"
+                    aria-pressed="false"
+                >
+                    Food & Snacks
+                </button>
+
+                <button
+                    type="button"
+                    class="category-button"
+                    data-category="Clothing"
+                    aria-pressed="false"
+                >
+                    Clothing
+                </button>
+
+                <button
+                    type="button"
+                    class="category-button"
+                    data-category="General Retail"
+                    aria-pressed="false"
+                >
+                    General Retail
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             5. BUSINESS LISTINGS
+        ====================================== -->
+
+        <section
+            class="business-section"
+            id="businesses"
+            aria-labelledby="businessHeading"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        LOCAL DISCOVERY
+                    </span>
+
+                    <h2 id="businessHeading">
+                        Featured Local Businesses
+                    </h2>
+
+                    <p>
+                        Explore businesses and discover what they offer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- JavaScript generates business cards here -->
+
+            <div
+                class="business-grid"
+                id="businessGrid"
+                aria-live="polite"
+            >
+
+            </div>
+
+
+            <!-- Empty Search Message -->
+
+            <p
+                id="emptyMessage"
+                class="empty-message"
+                role="status"
+                hidden
+            >
+                No matching businesses found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             6. ABOUT LOCALBIZ CONNECT
+        ====================================== -->
+
+        <section
+            class="about-section"
+            id="about"
+            aria-labelledby="aboutHeading"
+        >
+
+            <span class="eyebrow">
+                ABOUT LOCALBIZ CONNECT
+            </span>
+
+            <h2 id="aboutHeading">
+                Helping Local Businesses Become More Visible
+            </h2>
+
+            <p>
+                LocalBiz Connect is a proposed mobile-friendly platform
+                designed to help small local businesses showcase their
+                products and business information, allowing nearby
+                customers to discover and contact them.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         7. BUSINESS PROFILE MODAL
+    ====================================== -->
+
+    <div
+        class="profile-overlay"
+        id="profileOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profileName"
+        aria-hidden="true"
+    >
+
+        <div class="profile-modal">
+
+            <!-- Close Button -->
+
+            <button
+                type="button"
+                class="close-profile"
+                id="closeProfile"
+                aria-label="Close business profile"
+            >
+                &times;
+            </button>
+
+
+            <!-- Business Header -->
+
+            <div class="profile-header">
+
+                <span class="eyebrow">
+                    LOCAL BUSINESS PROFILE
+                </span>
+
+                <h2 id="profileName">
+                    Business Name
+                </h2>
+
+                <span
+                    class="profile-category"
+                    id="profileCategory"
+                >
+                    Category
+                </span>
+
+            </div>
+
+
+            <!-- Business Information and Products -->
+
+            <div class="profile-content">
+
+
+                <!-- Business Details -->
+
+                <div class="profile-about">
+
+                    <h3>
+                        About This Business
+                    </h3>
+
+                    <p id="profileDescription"></p>
+
+
+                    <div class="profile-location">
+
+                        <strong>Location:</strong>
+
+                        <span id="profileLocation"></span>
+
+                    </div>
+
+
+                    <div class="profile-contact">
+
+                        <strong>Contact Information:</strong>
+
+                        <span id="profileContact"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Product Showcase -->
+
+                <div class="profile-products">
+
+                    <h3>
+                        Products Offered
+                    </h3>
+
+                    <!-- JavaScript generates product cards here -->
+
+                    <div
+                        id="profileProductList"
+                        class="profile-product-list"
+                    >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Profile Actions -->
+
+            <div class="profile-footer">
+
+                <button
+                    type="button"
+                    class="contact-button"
+                    id="profileContactButton"
+                >
+                    Contact Seller
+                </button>
+
+                <button
+                    type="button"
+                    class="view-button"
+                    id="backToListings"
+                >
+                    Back to Businesses
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         8. FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <h3>
+            LocalBiz Connect
+        </h3>
+
+        <p>
+            Discover Local. Support Local.
+        </p>
+
+        <p class="copyright">
+            © 2026 LocalBiz Connect. Student Venture Prototype.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         9. JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
