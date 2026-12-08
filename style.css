@@ -3022,3 +3022,99 @@ body.lightbox-open {
         max-height: 48vh !important;
     }
 }
+
+
+
+/* =====================================================
+   MOBILE PRODUCT CARD LAYOUT FIX
+   LOCALBIZ CONNECT
+===================================================== */
+
+/* Product card structure */
+.product-showcase-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    min-width: 0;
+    height: auto !important;
+    overflow: hidden !important;
+    padding: 10px !important;
+}
+
+/* Product image container */
+.product-showcase-card .product-showcase-image {
+    position: relative !important;
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+    overflow: hidden !important;
+    margin: 0 0 12px !important;
+
+    border-radius: 10px;
+}
+
+/* Product image */
+.product-showcase-card .product-showcase-image img {
+    position: static !important;
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center;
+
+    margin: 0 !important;
+    border-radius: 10px;
+}
+
+/* Product name */
+.product-showcase-card h4 {
+    position: static !important;
+    display: block !important;
+
+    width: 100%;
+    margin: 0 0 7px !important;
+    padding: 0 !important;
+
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Product description */
+.product-showcase-card p {
+    position: static !important;
+    display: block !important;
+
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .product-showcase-card {
+        padding: 9px !important;
+    }
+
+    .product-showcase-card .product-showcase-image {
+        margin-bottom: 10px !important;
+    }
+
+    .product-showcase-card h4 {
+        font-size: 14px !important;
+    }
+
+    .product-showcase-card p {
+        font-size: 12px !important;
+    }
+}
