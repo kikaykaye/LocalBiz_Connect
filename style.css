@@ -3118,3 +3118,56 @@ body.lightbox-open {
         font-size: 12px !important;
     }
 }
+
+
+/* FINAL MOBILE FIX - PRODUCT TEXT OVERLAP */
+
+@media (max-width: 600px) {
+
+    #profileProductList .product-showcase-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    #profileProductList .product-showcase-card .product-showcase-image {
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        margin: 0 0 10px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #profileProductList .product-showcase-card .product-showcase-image img {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    #profileProductList .product-showcase-card h4,
+    #profileProductList .product-showcase-card p {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 0 7px !important;
+        padding: 0 !important;
+        transform: none !important;
+        line-height: 1.5 !important;
+    }
+
+    #profileProductList .product-showcase-card h4 {
+        font-size: 14px !important;
+    }
+
+    #profileProductList .product-showcase-card p {
+        font-size: 12px !important;
+    }
+}
