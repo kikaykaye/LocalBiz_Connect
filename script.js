@@ -2,7 +2,8 @@
 /* =====================================================
    LOCALBIZ CONNECT
    COMPLETE BUSINESS DIRECTORY JAVASCRIPT
-   ===================================================== */
+   WITH PRODUCT IMAGE LIGHTBOX
+===================================================== */
 
 
 /* =====================================================
@@ -167,8 +168,15 @@ const profileContactButton = document.getElementById("profileContactButton");
 
 const categoryButtons = document.querySelectorAll(".category-button");
 
+// Product image lightbox elements
+const productLightbox = document.getElementById("productLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+
 let selectedCategory = "All";
 let previouslyFocusedElement = null;
+let previouslyFocusedProduct = null;
 
 
 /* =====================================================
@@ -226,10 +234,8 @@ function displayBusinesses(list) {
         const card = document.createElement("article");
         card.className = "business-card";
 
-        // Business cover photo
         const image = createBusinessCover(business);
 
-        // Business information
         const info = document.createElement("div");
         info.className = "business-info";
 
@@ -246,7 +252,6 @@ function displayBusinesses(list) {
         const location = document.createElement("p");
         location.textContent = "📍 " + business.location;
 
-        // Action buttons
         const actions = document.createElement("div");
         actions.className = "business-actions";
 
@@ -288,7 +293,96 @@ function displayBusinesses(list) {
 
 
 /* =====================================================
-   6. DISPLAY PRODUCT IMAGES
+   6. PRODUCT IMAGE LIGHTBOX
+===================================================== */
+
+function openProductLightbox(imageSource, productName) {
+
+    if (!productLightbox || !lightboxImage) return;
+
+    previouslyFocusedProduct = document.activeElement;
+
+    lightboxImage.src = imageSource;
+    lightboxImage.alt = productName;
+
+    if (lightboxCaption) {
+        lightboxCaption.textContent = productName;
+    }
+
+    productLightbox.classList.add("show");
+    productLightbox.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("lightbox-open");
+
+    if (lightboxClose) {
+        lightboxClose.focus();
+    }
+
+}
+
+
+function closeProductLightbox() {
+
+    if (!productLightbox) return;
+
+    productLightbox.classList.remove("show");
+    productLightbox.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("lightbox-open");
+
+    if (lightboxImage) {
+        lightboxImage.src = "";
+        lightboxImage.alt = "";
+    }
+
+    if (previouslyFocusedProduct) {
+        previouslyFocusedProduct.focus();
+        previouslyFocusedProduct = null;
+    }
+
+}
+
+
+// Close using the X button
+if (lightboxClose) {
+
+    lightboxClose.addEventListener("click", function () {
+        closeProductLightbox();
+    });
+
+}
+
+
+// Close by clicking outside the image
+if (productLightbox) {
+
+    productLightbox.addEventListener("click", function (event) {
+
+        if (event.target === productLightbox) {
+            closeProductLightbox();
+        }
+
+    });
+
+}
+
+
+// Close using Escape key
+document.addEventListener("keydown", function (event) {
+
+    if (
+        event.key === "Escape" &&
+        productLightbox?.classList.contains("show")
+    ) {
+        closeProductLightbox();
+        return;
+    }
+
+});
+
+
+/* =====================================================
+   7. DISPLAY PRODUCT IMAGES
 ===================================================== */
 
 function displayProducts(business) {
@@ -314,9 +408,45 @@ function displayProducts(business) {
             productImage.loading = "lazy";
             productImage.decoding = "async";
 
+            // Make the image keyboard accessible
+            productImage.tabIndex = 0;
+            productImage.setAttribute("role", "button");
+            productImage.setAttribute(
+                "aria-label",
+                "Enlarge image of " + product.name
+            );
+
+            // Open enlarged image when clicked
+            productImage.addEventListener("click", function () {
+
+                openProductLightbox(
+                    productImage.src,
+                    product.name
+                );
+
+            });
+
+            // Open using Enter or Space
+            productImage.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+
+                    openProductLightbox(
+                        productImage.src,
+                        product.name
+                    );
+
+                }
+
+            });
+
             productImage.addEventListener("error", function () {
+
                 imageContainer.classList.add("image-unavailable");
                 imageContainer.textContent = "Product image unavailable";
+
             });
 
             imageContainer.appendChild(productImage);
@@ -343,7 +473,7 @@ function displayProducts(business) {
 
 
 /* =====================================================
-   7. OPEN BUSINESS PROFILE
+   8. OPEN BUSINESS PROFILE
 ===================================================== */
 
 function viewBusiness(id) {
@@ -374,10 +504,8 @@ function viewBusiness(id) {
         profileContact.textContent = business.contact || "Not provided";
     }
 
-    // Display the business products
     displayProducts(business);
 
-    // Connect profile Contact Seller button
     if (profileContactButton) {
         profileContactButton.dataset.businessId = business.id;
     }
@@ -395,12 +523,17 @@ function viewBusiness(id) {
 
 
 /* =====================================================
-   8. CLOSE BUSINESS PROFILE
+   9. CLOSE BUSINESS PROFILE
 ===================================================== */
 
 function hideBusinessProfile() {
 
     if (!profileOverlay) return;
+
+    // Close an open product preview first
+    if (productLightbox?.classList.contains("show")) {
+        closeProductLightbox();
+    }
 
     profileOverlay.classList.remove("show");
     profileOverlay.setAttribute("aria-hidden", "true");
@@ -417,13 +550,17 @@ function hideBusinessProfile() {
 
 // Close button
 if (closeProfile) {
+
     closeProfile.addEventListener("click", hideBusinessProfile);
+
 }
 
 
 // Back to businesses button
 if (backToListings) {
+
     backToListings.addEventListener("click", hideBusinessProfile);
+
 }
 
 
@@ -441,12 +578,13 @@ if (profileOverlay) {
 }
 
 
-// Escape key
+// Escape key for business profile
 document.addEventListener("keydown", function (event) {
 
     if (
         event.key === "Escape" &&
-        profileOverlay?.classList.contains("show")
+        profileOverlay?.classList.contains("show") &&
+        !productLightbox?.classList.contains("show")
     ) {
         hideBusinessProfile();
     }
@@ -455,7 +593,7 @@ document.addEventListener("keydown", function (event) {
 
 
 /* =====================================================
-   9. CONTACT SELLER
+   10. CONTACT SELLER
 ===================================================== */
 
 function contactBusiness(id) {
@@ -497,7 +635,7 @@ if (profileContactButton) {
 
 
 /* =====================================================
-   10. CONTACT UNAVAILABLE NOTIFICATION
+   11. CONTACT UNAVAILABLE NOTIFICATION
 ===================================================== */
 
 function showContactNotification() {
@@ -589,7 +727,7 @@ function showContactNotification() {
 
 
 /* =====================================================
-   11. SEARCH BUSINESSES AND PRODUCTS
+   12. SEARCH BUSINESSES AND PRODUCTS
 ===================================================== */
 
 function searchBusinesses() {
@@ -656,7 +794,7 @@ function searchBusinesses() {
 
 
 /* =====================================================
-   12. CATEGORY FILTER
+   13. CATEGORY FILTER
 ===================================================== */
 
 categoryButtons.forEach(button => {
@@ -683,12 +821,14 @@ categoryButtons.forEach(button => {
 
 
 /* =====================================================
-   13. SEARCH EVENTS
+   14. SEARCH EVENTS
 ===================================================== */
 
 // Search button
 if (searchButton) {
+
     searchButton.addEventListener("click", searchBusinesses);
+
 }
 
 
@@ -709,7 +849,7 @@ if (searchInput) {
 
 
 /* =====================================================
-   14. INITIALIZE WEBSITE
+   15. INITIALIZE WEBSITE
 ===================================================== */
 
 // Set initial category state
