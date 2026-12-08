@@ -1,19 +1,27 @@
 
-/* ==========================================
+/* =====================================================
    LOCALBIZ CONNECT
-   BUSINESS PROFILES AND PRODUCT SHOWCASE
-========================================== */
+   COMPLETE BUSINESS DIRECTORY JAVASCRIPT
+   ===================================================== */
 
 
-/* ==========================================
-   1. BUSINESS INFORMATION
-========================================== */
+/* =====================================================
+   1. WEBSITE ASSET PATH
+===================================================== */
 
-// Information is based on the two actual interviews.
-// Respondent identities and contact details are not disclosed.
-// Product categories are not confirmed inventory.
+const SITE_BASE_URL = "https://kikaykaye.github.io/LocalBiz_Connect/";
+
+function getAssetUrl(path) {
+    return new URL(path, SITE_BASE_URL).href;
+}
+
+
+/* =====================================================
+   2. BUSINESS INFORMATION
+===================================================== */
 
 const businesses = [
+
     {
         id: 1,
         name: "Online Clothing Seller",
@@ -26,34 +34,44 @@ const businesses = [
         contact: "",
         icon: "👗",
 
+        coverImage:
+            "assets/products/Burgundy and Cream Boutique Display.png",
+
         products: [
+
             {
                 name: "Preloved Blouses",
                 description: "Affordable and stylish preloved blouses.",
                 image: "assets/products/Burgundy Preloved Outfit Flat Lay.png"
             },
+
             {
                 name: "Preloved Dresses",
                 description: "Fashionable preloved dresses.",
                 image: "assets/products/Chic Preloved Polka-Dot Dress Flat Lay.png"
             },
+
             {
                 name: "Pants",
                 description: "Comfortable preloved pants.",
                 image: "assets/products/Preloved Camo Sweatpants Flat Lay.png"
             },
+
             {
                 name: "Shorts",
                 description: "Casual and comfortable preloved shorts.",
                 image: "assets/products/Warm Preloved Fashion Flat Lay.png"
             },
+
             {
                 name: "Other Fashionable Items",
                 description: "Other fashion accessories and clothing selections.",
                 image: "assets/products/Cozy Neutral Accessories Flat Lay.png"
             }
+
         ]
     },
+
 
     {
         id: 2,
@@ -67,55 +85,68 @@ const businesses = [
         contact: "",
         icon: "🏪",
 
+        coverImage:
+            "assets/products/Warmly Lit Sari-Sari Storefront.png",
+
         products: [
+
             {
                 name: "Canned Goods",
                 description: "Everyday canned food necessities.",
                 image: "assets/products/Canned Goods Pantry Display.png"
             },
+
             {
                 name: "Instant Noodles",
                 description: "Convenient instant noodle products.",
                 image: "assets/products/Instant Noodle Pantry Showcase.png"
             },
+
             {
                 name: "Coffee",
                 description: "Coffee products for daily consumption.",
                 image: "assets/products/Assorted Instant Coffee Sachets.png"
             },
+
             {
                 name: "Sugar",
                 description: "A basic household grocery necessity.",
                 image: "assets/products/Assorted Sugar Bags on a Wooden Surface.png"
             },
+
             {
                 name: "Snacks",
                 description: "Snacks and everyday treats.",
                 image: "assets/products/Vibrant Filipino Snack Pack Display.png"
             },
+
             {
                 name: "Soft Drinks",
                 description: "Available beverage selections.",
                 image: "assets/products/Assorted Soft Drinks Product Display.png"
             },
+
             {
                 name: "Toiletries",
                 description: "Personal care and hygiene necessities.",
                 image: "assets/products/Essential Toiletries Product Display.png"
             },
+
             {
                 name: "Other Household Necessities",
                 description: "Other everyday household products.",
                 image: "assets/products/Household Essentials Product Arrangement.png"
             }
+
         ]
     }
+
 ];
 
 
-/* ==========================================
-   2. ELEMENT REFERENCES
-========================================== */
+/* =====================================================
+   3. ELEMENT REFERENCES
+===================================================== */
 
 const businessGrid = document.getElementById("businessGrid");
 const searchInput = document.getElementById("searchInput");
@@ -140,9 +171,43 @@ let selectedCategory = "All";
 let previouslyFocusedElement = null;
 
 
-/* ==========================================
-   3. DISPLAY BUSINESS CARDS
-========================================== */
+/* =====================================================
+   4. DISPLAY BUSINESS COVER PHOTOS
+===================================================== */
+
+function createBusinessCover(business) {
+
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "business-image";
+
+    const coverImage = document.createElement("img");
+
+    coverImage.src = getAssetUrl(business.coverImage);
+    coverImage.alt = business.name + " cover photo";
+    coverImage.loading = "eager";
+    coverImage.decoding = "async";
+
+    coverImage.addEventListener("error", function () {
+
+        console.error(
+            "Unable to load business cover:",
+            coverImage.src
+        );
+
+        imageContainer.classList.add("image-unavailable");
+        imageContainer.textContent = "Business photo unavailable";
+
+    });
+
+    imageContainer.appendChild(coverImage);
+
+    return imageContainer;
+}
+
+
+/* =====================================================
+   5. DISPLAY BUSINESS CARDS
+===================================================== */
 
 function displayBusinesses(list) {
 
@@ -150,27 +215,21 @@ function displayBusinesses(list) {
 
     businessGrid.innerHTML = "";
 
-    if (list.length === 0) {
-        if (emptyMessage) {
-            emptyMessage.hidden = false;
-        }
-        return;
+    if (emptyMessage) {
+        emptyMessage.hidden = list.length !== 0;
     }
 
-    if (emptyMessage) {
-        emptyMessage.hidden = true;
-    }
+    if (list.length === 0) return;
 
     list.forEach(business => {
 
         const card = document.createElement("article");
         card.className = "business-card";
 
-        const image = document.createElement("div");
-        image.className = "business-image";
-        image.textContent = business.icon;
-        image.setAttribute("aria-hidden", "true");
+        // Business cover photo
+        const image = createBusinessCover(business);
 
+        // Business information
         const info = document.createElement("div");
         info.className = "business-info";
 
@@ -187,6 +246,7 @@ function displayBusinesses(list) {
         const location = document.createElement("p");
         location.textContent = "📍 " + business.location;
 
+        // Action buttons
         const actions = document.createElement("div");
         actions.className = "business-actions";
 
@@ -195,7 +255,7 @@ function displayBusinesses(list) {
         viewButton.className = "view-button";
         viewButton.textContent = "View Details";
 
-        viewButton.addEventListener("click", () => {
+        viewButton.addEventListener("click", function () {
             viewBusiness(business.id);
         });
 
@@ -204,7 +264,7 @@ function displayBusinesses(list) {
         contactButton.className = "contact-button";
         contactButton.textContent = "Contact Seller";
 
-        contactButton.addEventListener("click", () => {
+        contactButton.addEventListener("click", function () {
             contactBusiness(business.id);
         });
 
@@ -219,15 +279,72 @@ function displayBusinesses(list) {
         );
 
         card.append(image, info);
+
         businessGrid.appendChild(card);
 
     });
+
 }
 
 
-/* ==========================================
-   4. OPEN BUSINESS PROFILE
-========================================== */
+/* =====================================================
+   6. DISPLAY PRODUCT IMAGES
+===================================================== */
+
+function displayProducts(business) {
+
+    if (!profileProductList) return;
+
+    profileProductList.innerHTML = "";
+
+    business.products.forEach(product => {
+
+        const productItem = document.createElement("div");
+        productItem.className = "product-showcase-card";
+
+        if (product.image) {
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "product-showcase-image";
+
+            const productImage = document.createElement("img");
+
+            productImage.src = getAssetUrl(product.image);
+            productImage.alt = product.name;
+            productImage.loading = "lazy";
+            productImage.decoding = "async";
+
+            productImage.addEventListener("error", function () {
+                imageContainer.classList.add("image-unavailable");
+                imageContainer.textContent = "Product image unavailable";
+            });
+
+            imageContainer.appendChild(productImage);
+            productItem.appendChild(imageContainer);
+
+        }
+
+        const productName = document.createElement("h4");
+        productName.textContent = product.name;
+
+        const productDescription = document.createElement("p");
+        productDescription.textContent = product.description;
+
+        productItem.append(
+            productName,
+            productDescription
+        );
+
+        profileProductList.appendChild(productItem);
+
+    });
+
+}
+
+
+/* =====================================================
+   7. OPEN BUSINESS PROFILE
+===================================================== */
 
 function viewBusiness(id) {
 
@@ -257,63 +374,10 @@ function viewBusiness(id) {
         profileContact.textContent = business.contact || "Not provided";
     }
 
-    // PRODUCT SHOWCASE
+    // Display the business products
+    displayProducts(business);
 
-    if (profileProductList) {
-
-        profileProductList.innerHTML = "";
-
-        business.products.forEach(product => {
-
-            const productItem = document.createElement("div");
-            productItem.className = "product-showcase-card";
-
-            if (product.image) {
-
-                const productImageContainer = document.createElement("div");
-                productImageContainer.className = "product-showcase-image";
-
-                const productImage = document.createElement("img");
-                productImage.src = product.image;
-                productImage.alt = product.name;
-                productImage.loading = "lazy";
-
-               productImage.addEventListener("error", () => {
-               productImage.style.display = "none";
-
-              });
-
-                productImageContainer.appendChild(productImage);
-
-                productItem.appendChild(productImageContainer);
-
-            } else {
-
-                const productIcon = document.createElement("div");
-                productIcon.className = "product-showcase-icon";
-                productIcon.textContent = product.icon || "📦";
-                productIcon.setAttribute("aria-hidden", "true");
-
-                productItem.appendChild(productIcon);
-
-            }
-
-            const productName = document.createElement("h4");
-            productName.textContent = product.name;
-
-            const productDescription = document.createElement("p");
-            productDescription.textContent = product.description;
-
-            productItem.append(
-                productName,
-                productDescription
-            );
-
-            profileProductList.appendChild(productItem);
-
-        });
-    }
-
+    // Connect profile Contact Seller button
     if (profileContactButton) {
         profileContactButton.dataset.businessId = business.id;
     }
@@ -326,12 +390,13 @@ function viewBusiness(id) {
     if (closeProfile) {
         closeProfile.focus();
     }
+
 }
 
 
-/* ==========================================
-   5. CLOSE BUSINESS PROFILE
-========================================== */
+/* =====================================================
+   8. CLOSE BUSINESS PROFILE
+===================================================== */
 
 function hideBusinessProfile() {
 
@@ -346,68 +411,94 @@ function hideBusinessProfile() {
         previouslyFocusedElement.focus();
         previouslyFocusedElement = null;
     }
+
 }
 
 
-// CLOSE BUTTON
-
+// Close button
 if (closeProfile) {
     closeProfile.addEventListener("click", hideBusinessProfile);
 }
 
 
-// BACK TO BUSINESSES BUTTON
-
+// Back to businesses button
 if (backToListings) {
     backToListings.addEventListener("click", hideBusinessProfile);
 }
 
 
-// CLICK OUTSIDE MODAL
-
+// Click outside modal
 if (profileOverlay) {
 
-    profileOverlay.addEventListener("click", event => {
+    profileOverlay.addEventListener("click", function (event) {
 
         if (event.target === profileOverlay) {
             hideBusinessProfile();
         }
 
     });
+
 }
 
 
-// ESCAPE KEY
+// Escape key
+document.addEventListener("keydown", function (event) {
 
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && profileOverlay?.classList.contains("show")) {
+    if (
+        event.key === "Escape" &&
+        profileOverlay?.classList.contains("show")
+    ) {
         hideBusinessProfile();
     }
 
 });
 
 
-/* ==========================================
-   6. CONTACT SELLER
-========================================== */
+/* =====================================================
+   9. CONTACT SELLER
+===================================================== */
 
 function contactBusiness(id) {
 
     const business = businesses.find(item => item.id === id);
 
-    if (!business) {
-        return;
-    }
+    if (!business) return;
 
     if (business.contact && business.contact.trim() !== "") {
-        window.open(business.contact, "_blank", "noopener,noreferrer");
+
+        window.open(
+            business.contact,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
         return;
     }
 
     showContactNotification();
+
 }
 
+
+// Contact button inside business profile
+if (profileContactButton) {
+
+    profileContactButton.addEventListener("click", function () {
+
+        const businessId = Number(
+            profileContactButton.dataset.businessId
+        );
+
+        contactBusiness(businessId);
+
+    });
+
+}
+
+
+/* =====================================================
+   10. CONTACT UNAVAILABLE NOTIFICATION
+===================================================== */
 
 function showContactNotification() {
 
@@ -421,11 +512,12 @@ function showContactNotification() {
     overlay.className = "contact-notification-overlay";
 
     overlay.innerHTML = `
+
         <div class="contact-notification-modal"
-             role="alertdialog"
-             aria-modal="true"
-             aria-labelledby="contactNotificationTitle"
-             aria-describedby="contactNotificationMessage">
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="contactNotificationTitle"
+            aria-describedby="contactNotificationMessage">
 
             <button class="notification-close"
                     type="button"
@@ -450,12 +542,12 @@ function showContactNotification() {
                 Please check back later for updates.
             </p>
 
-            <button class="notification-confirm"
-                    type="button">
+            <button class="notification-confirm" type="button">
                 Got it
             </button>
 
         </div>
+
     `;
 
     document.body.appendChild(overlay);
@@ -464,34 +556,41 @@ function showContactNotification() {
     const confirmButton = overlay.querySelector(".notification-confirm");
 
     function closeNotification() {
+
         overlay.remove();
         document.removeEventListener("keydown", handleEscape);
+
     }
 
     closeButton.addEventListener("click", closeNotification);
     confirmButton.addEventListener("click", closeNotification);
 
-    overlay.addEventListener("click", event => {
+    overlay.addEventListener("click", function (event) {
+
         if (event.target === overlay) {
             closeNotification();
         }
+
     });
 
     function handleEscape(event) {
+
         if (event.key === "Escape") {
             closeNotification();
         }
+
     }
 
     document.addEventListener("keydown", handleEscape);
 
     confirmButton.focus();
+
 }
 
 
-/* ==========================================
-   7. SEARCH BUSINESSES AND PRODUCTS
-========================================== */
+/* =====================================================
+   11. SEARCH BUSINESSES AND PRODUCTS
+===================================================== */
 
 function searchBusinesses() {
 
@@ -507,8 +606,10 @@ function searchBusinesses() {
             business.category.toLowerCase().includes(query);
 
         const matchesProduct = business.products.some(product =>
+
             product.name.toLowerCase().includes(query) ||
             product.description.toLowerCase().includes(query)
+
         );
 
         let matchesCategory = false;
@@ -554,17 +655,19 @@ function searchBusinesses() {
 }
 
 
-/* ==========================================
-   8. CATEGORY FILTER
-========================================== */
+/* =====================================================
+   12. CATEGORY FILTER
+===================================================== */
 
 categoryButtons.forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
 
         categoryButtons.forEach(item => {
+
             item.classList.remove("active");
             item.setAttribute("aria-pressed", "false");
+
         });
 
         button.classList.add("active");
@@ -579,24 +682,22 @@ categoryButtons.forEach(button => {
 });
 
 
-/* ==========================================
-   9. SEARCH EVENTS
-========================================== */
+/* =====================================================
+   13. SEARCH EVENTS
+===================================================== */
 
-// SEARCH BUTTON
-
+// Search button
 if (searchButton) {
     searchButton.addEventListener("click", searchBusinesses);
 }
 
 
-// LIVE SEARCH
-
+// Live search
 if (searchInput) {
 
     searchInput.addEventListener("input", searchBusinesses);
 
-    searchInput.addEventListener("keydown", event => {
+    searchInput.addEventListener("keydown", function (event) {
 
         if (event.key === "Enter") {
             searchBusinesses();
@@ -607,12 +708,11 @@ if (searchInput) {
 }
 
 
-/* ==========================================
-   10. INITIALIZE WEBSITE
-========================================== */
+/* =====================================================
+   14. INITIALIZE WEBSITE
+===================================================== */
 
-// SET INITIAL CATEGORY STATE
-
+// Set initial category state
 categoryButtons.forEach(button => {
 
     const isActive = button.classList.contains("active");
@@ -626,11 +726,10 @@ categoryButtons.forEach(button => {
 });
 
 
-// DISPLAY ALL BUSINESSES
-
+// Display all businesses when the website loads
 displayBusinesses(businesses);
 
 
-/* ==========================================
+/* =====================================================
    END OF LOCALBIZ CONNECT JAVASCRIPT
-========================================== */
+===================================================== */
